@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dark Mode Toggle (Simple)</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      background: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    body.dark {
+      background: black;
+      color: white;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <button id="toggleBtn">Enable Dark Mode</button>
+  <h2>Hello!</h2>
+  <p>This is a simple page with a dark mode toggle.</p>
+
+  <script>
+    $(document).ready(function() {
+      var savedMode = localStorage.getItem("mode");
+
+      if (savedMode === "dark") {
+        $("body").addClass("dark");
+        $("#toggleBtn").text("Disable Dark Mode");
+      }
+
+      $("#toggleBtn").click(function() {
+        $("body").toggleClass("dark");
+
+        if ($("body").hasClass("dark")) {
+          $("#toggleBtn").text("Disable Dark Mode");
+          localStorage.setItem("mode", "dark");
+        } else {
+          $("#toggleBtn").text("Enable Dark Mode");
+          localStorage.setItem("mode", "light");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
